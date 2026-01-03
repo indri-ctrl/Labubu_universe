@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labubu Universe | Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root { --pink: #FFD1DC; --orange: #FF8C42; --dark: #2d3436; }
+        body { background-color: #fdfbfb; font-family: 'Segoe UI', sans-serif; overflow-x: hidden; }
+ .banner { 
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('labubu9.jpg'); 
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0; 
+            text-align: center; 
+            color: white;
+            border-bottom: 8px solid var(--orange); 
+        }
+        .banner h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+    margin-bottom: 10px;
+}
+
+.banner p {
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+}
+        .box-waktu { background: white; display: inline-block; padding: 20px 40px; border-radius: 50px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin-top: -50px; position: relative; z-index: 99; border: 3px solid var(--pink); }
+        .hero-img { border: 8px solid white; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); max-width: 100%; }
+        footer { background: var(--dark); color: white; padding: 30px 0; margin-top: 50px; }
+    </style>
+</head>
+<body>
+    <header class="banner">
+        <div class="container">
+            <h1>WELCOME TO LABUBU UNIVERSE</h1>
+            <p class="lead">Project UAS Pemrograman Web I - Sistem Informasi</p>
+        </div>
+    </header>
+
+    <div class="text-center">
+        <div class="box-waktu">
+            <h5 id="teks-ucapan" class="fw-bold mb-1" style="color: var(--orange);"></h5>
+            <div id="jam-full" class="display-6 fw-bold text-dark" style="font-family: 'Courier New', monospace;">00:00:00</div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm mt-4">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#" style="color: var(--orange);">🐾 LABUBU.ID</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navUas">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navUas">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item"><a class="nav-link active fw-bold" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="form.html">Registration</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Team</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <div class="row align-items-center text-center text-md-start">
+            <div class="col-md-6 px-4">
+                <h2 class="fw-bold mb-4">Mengenal <span style="color:var(--orange)">Labubu</span></h2>
+                <p class="text-secondary" style="line-height: 1.8;">Labubu adalah peri hutan unik dengan 9 gigi runcing hasil karya Kasing Lung. Karakter ini sangat populer di seluruh dunia sebagai art toy ikonik.</p>
+                <a href="about.html" class="btn btn-warning text-white rounded-pill px-4 py-2 mt-3 fw-bold shadow-sm">Lihat Detail Tim</a>
+            </div>
+            <div class="col-md-6 mt-5 mt-md-0 text-center">
+                <img src="labubu.jpg" class="hero-img" alt="Labubu">
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center">
+        <div class="container">
+             <p class="mb-1">&copy; 2026 - Melani Indriyani - 251011700794 - SIFP01</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function updateWaktu() {
+            const sekarang = new Date();
+            let jam = sekarang.getHours().toString().padStart(2, '0');
+            let menit = sekarang.getMinutes().toString().padStart(2, '0');
+            let detik = sekarang.getSeconds().toString().padStart(2, '0');
+            let salam = sekarang.getHours() < 12 ? "Selamat Pagi! ☀️" : sekarang.getHours() < 18 ? "Selamat Siang! 🌤️" : "Selamat Malam! 🌙";
+            document.getElementById("teks-ucapan").innerText = salam;
+            document.getElementById("jam-full").innerText = `${jam}:${menit}:${detik}`;
+        }
+        setInterval(updateWaktu, 1000);
+        updateWaktu();
+    </script>
+</body>
+</html>
